@@ -14,12 +14,13 @@
 }
 
 :root {
-  --stock: #1E222C;
-  --ink: #D9A45C;
-  --rule: 3px;
-  --gutter: clamp(1rem, 3.5vw, 3.5rem);
+  --stock: #080b14;
+  --ink: #ebc58f;
+  --rule: 2px;
+  --gutter: clamp(1rem, 4vw, 4rem);
   --display: "Big Shoulders", "Arial Narrow", sans-serif;
   --body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+
   color-scheme: dark;
   scrollbar-color: var(--ink) var(--stock);
 }
@@ -33,19 +34,23 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: var(--stock);
 }
 
 /* The page is one bill, centred; spare height goes to main, never to header or footer. */
 body {
   display: flex;
   flex-direction: column;
+
   max-width: 80rem;
   min-height: 100vh;
+
   margin: 0 auto;
+
   padding-inline: var(--gutter);
+
   background: var(--stock);
   color: var(--ink);
+
   font-family: var(--body);
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -64,7 +69,7 @@ main {
 a {
   color: inherit;
   text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.24em;
 }
 
 :focus-visible {
@@ -72,9 +77,10 @@ a {
   outline-offset: 3px;
 }
 
-/* Emphasis is a reversal, never italics. */
+/* Emphasis is a reversal, not italics. */
 em {
   font-style: normal;
+  font-weight: 700;
   background: var(--ink);
   color: var(--stock);
   padding: 0 0.2em;
@@ -107,11 +113,6 @@ header,
   font-family: var(--display);
   text-transform: uppercase;
   line-height: 1;
-}
-
-h2,
-h3,
-header {
   font-weight: 800;
   letter-spacing: 0.08em;
 }
@@ -124,7 +125,7 @@ h1 {
   line-height: 0.88;
   letter-spacing: -0.005em;
   text-wrap: balance;
-  transform: skewY(-4deg);
+  transform: skewY(-3deg);
   transform-origin: 0 100%;
 }
 
@@ -134,7 +135,6 @@ header {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1.5rem;
   padding-block: 0.75rem;
   border-bottom: var(--rule) solid var(--ink);
 }
@@ -147,15 +147,14 @@ header a {
   text-decoration: none;
 }
 
-nav a:hover {
-  text-decoration: underline;
-}
-
-header b {
-  background: var(--ink);
-  color: var(--stock);
-  padding: 0.15em 0.4em;
-  font-weight: 900;
+nav a:hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: -.5rem;
+  border-bottom: var(--rule) solid var(--ink);
 }
 
 nav ul {
@@ -166,15 +165,7 @@ nav ul {
 
 /* Sections; the first is the hero, and its top room covers the headline's lean. */
 section {
-  padding-top: clamp(2.5rem, 6vw, 4.5rem);
-}
-
-section:first-child {
-  padding-top: clamp(3rem, 8vh, 4.5rem);
-}
-
-section:first-child + section {
-  padding-top: clamp(2rem, 5vh, 3rem);
+  padding-top: clamp(5rem, 6vw, 12rem);
 }
 
 h2 {
@@ -184,25 +175,20 @@ h2 {
   font-size: clamp(1.5rem, 2.4vw, 1.875rem);
 }
 
-section > p {
+section>p {
   max-width: 62ch;
   margin: 1.25rem 0 0;
 }
 
-h1 + p {
+h1+p {
   max-width: 80ch;
   margin-top: 1.5rem;
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   line-height: 1.4;
 }
 
-/* A heading inside a section: clearly apart from the text above it. */
-section > h3 {
-  margin: 2.5rem 0 0;
-}
-
 /* The Ko-fi line: a bare link still gets a full touch target. */
-section > p > a:only-child {
+section>p>a:only-child {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -241,27 +227,30 @@ section > p > a:only-child {
 }
 
 /* Lists read as text, not as another heading: body face, dot-separated. */
-h3 ~ ul {
+h3~ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.6em;
-  margin-top: 0.75rem;
+  gap: 0.25rem 0;
+  margin-top: .75rem;
   font-weight: 700;
 }
 
-h3 ~ ul li:not(:last-child)::after {
-  content: "·" / "";
-  margin-left: 0.6em;
+h3~ul li:not(:last-child)::after {
+  content: "//" / "";
+  margin: 0 0.75em;
 }
 
 /* Projects: title left with the tech list on its right; text and buttons below. */
-h2 + ul > li {
+h2+ul>li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 1.5rem;
-  padding-block: 1.25rem;
-  border-bottom: 1px solid var(--ink);
+  padding-block: .75rem;
+}
+
+h2+ul>li:not(:last-child) {
+  border-bottom: 1px dashed var(--ink);
 }
 
 li h3 {
@@ -270,12 +259,13 @@ li h3 {
   align-items: center;
   gap: 0.5rem 0.875rem;
   margin: 0;
+  margin-block: .75rem;
   font-size: clamp(1.75rem, 3vw, 2.375rem);
   font-weight: 900;
   letter-spacing: normal;
 }
 
-li h3 ~ ul {
+li h3~ul {
   grid-column: 2;
   grid-row: 1;
   margin-top: 0;
@@ -288,17 +278,16 @@ li .actions {
   margin: 0.5rem 0 0;
 }
 
+li .actions {
+  margin-bottom: 3rem;
+}
+
 .tag {
-  padding: 0.2em 0.45em 0.15em;
+  padding: 0.2em 0.35em;
   border: 2px solid currentColor;
   font-size: 0.9375rem;
   font-weight: 800;
   letter-spacing: 0.1em;
-}
-
-/* Unfinished work is drawn as such, not hidden. */
-.tag--open {
-  border-style: dashed;
 }
 
 /* Footer: the ticket stub. */
@@ -321,11 +310,11 @@ footer p {
     padding-top: 3rem;
   }
 
-  h2 + ul > li {
+  h2+ul>li {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  li h3 ~ ul {
+  li h3~ul {
     grid-column: 1;
     grid-row: 2;
     margin-top: 0.5rem;
